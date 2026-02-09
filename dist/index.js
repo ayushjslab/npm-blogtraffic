@@ -17,5 +17,4 @@ Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./types"), exports);
 __exportStar(require("./webhook"), exports);
 __exportStar(require("./client"), exports);
-__exportStar(require("./publisher"), exports);
 //# sourceMappingURL=index.js.map

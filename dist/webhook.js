@@ -7,10 +7,10 @@ const createBlogTrafficHandler = (config) => {
         // 1. Handle CORS
         const headers = {
             'Access-Control-Allow-Origin': 'https://blogtraffic.vercel.app',
-            'Access-Control-Allow-Methods': 'POST, PATCH, DELETE, OPTIONS',
+            'Access-Control-Allow-Methods': 'POST,PATCH,DELETE,OPTIONS',
             'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-blog-signature, x-timestamp, x-blogtraffic-event',
         };
-        const method = (req.method || 'POST').toUpperCase();
+        const method = req.method || 'POST';
         if (method === 'OPTIONS') {
             if (res?.writeHead) {
                 res.writeHead(204, headers);
@@ -18,19 +18,24 @@ const createBlogTrafficHandler = (config) => {
             }
             return { status: 204, message: 'CORS Preflight Success', headers };
         }
-        // 2. Extract Body, Signature, and Headers
-        const reqHeaders = req.headers || {};
+        // 2. Extract Body, Signature, and Headers (Normalize to lowercase keys manually for robustness)
+        const rawHeaders = req.headers || {};
+        const reqHeaders = {};
+        Object.keys(rawHeaders).forEach(key => {
+            reqHeaders[key.toLowerCase()] = rawHeaders[key];
+        });
         const signatureHeader = (reqHeaders['x-blog-signature'] || reqHeaders['x-blogtraffic-signature']);
         const timestamp = reqHeaders['x-timestamp'];
-        const authHeader = reqHeaders['authorization'] || reqHeaders['Authorization'];
-        // Automatic event detection if header is missing
+        const authHeader = reqHeaders['authorization'];
+        // Automatic event detection to match blogtraffic.vercel.app sender (Method + Header fallback)
         let event = reqHeaders['x-blogtraffic-event'];
         if (!event) {
-            if (method === 'POST')
+            const m = method.toUpperCase();
+            if (m === 'POST')
                 event = 'onPublish';
-            else if (method === 'PATCH' || method === 'PUT')
+            else if (m === 'PATCH' || m === 'PUT')
                 event = 'onUpdate';
-            else if (method === 'DELETE')
+            else if (m === 'DELETE')
                 event = 'onDelete';
         }
         let body;
@@ -57,7 +62,7 @@ const createBlogTrafficHandler = (config) => {
             }
         }
         if (!signatureHeader || !event) {
-            return { status: 401, message: 'Missing signature or event identifier', headers };
+            return { status: 401, message: 'Missing signature or event header', headers };
         }
         // 4. Verify Signature
         const payloadString = JSON.stringify(body);

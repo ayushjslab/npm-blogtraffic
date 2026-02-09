@@ -1,30 +1,30 @@
 {
-  "name": "blogtraffic",
-  "version": "1.0.0",
-  "description": "The official SDK for handling BlogTraffic.io webhooks and events.",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "scripts": {
-    "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [
-    "blogtraffic",
-    "webhooks",
-    "blog",
-    "automation",
-    "nextjs"
-  ],
-  "author": "BlogTraffic Team",
-  "license": "MIT",
-  "devDependencies": {
-    "@types/axios": "^0.9.36",
-    "@types/node": "^20.0.0",
-    "typescript": "^5.0.0"
-  },
-  "dependencies": {
-    "axios": "^1.13.5",
-    "slugify": "^1.6.6",
-    "transliteration": "^2.6.1"
-  }
+    "name": "blogtraffic",
+    "version": "1.0.3",
+    "description": "The official SDK for handling BlogTraffic.io webhooks and events.",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsc",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "blogtraffic",
+        "webhooks",
+        "blog",
+        "automation",
+        "nextjs"
+    ],
+    "author": "BlogTraffic Team",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/axios": "^0.9.36",
+        "@types/node": "^20.0.0",
+        "typescript": "^5.0.0"
+    },
+    "dependencies": {
+        "axios": "^1.13.5",
+        "slugify": "^1.6.6",
+        "transliteration": "^2.6.1"
+    }
 }

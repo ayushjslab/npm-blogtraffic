@@ -20,12 +20,24 @@ export const createBlogTrafficHandler = (config: WebhookConfig) => {
             return { status: 204, message: 'CORS Preflight Success', headers };
         }
 
-        // 2. Extract Body, Signature, and Headers
-        const reqHeaders = req.headers || {};
+        // 2. Extract Body, Signature, and Headers (Normalize to lowercase keys manually for robustness)
+        const rawHeaders = req.headers || {};
+        const reqHeaders: any = {};
+        Object.keys(rawHeaders).forEach(key => {
+            reqHeaders[key.toLowerCase()] = rawHeaders[key];
+        });
         const signatureHeader = (reqHeaders['x-blog-signature'] || reqHeaders['x-blogtraffic-signature']) as string;
         const timestamp = reqHeaders['x-timestamp'] as string;
         const authHeader = reqHeaders['authorization'] as string;
-        const event = reqHeaders['x-blogtraffic-event'] as BlogTrafficEvent;
+
+        // Automatic event detection to match blogtraffic.vercel.app sender (Method + Header fallback)
+        let event = reqHeaders['x-blogtraffic-event'] as BlogTrafficEvent;
+        if (!event) {
+            const m = method.toUpperCase();
+            if (m === 'POST') event = 'onPublish';
+            else if (m === 'PATCH' || m === 'PUT') event = 'onUpdate';
+            else if (m === 'DELETE') event = 'onDelete';
+        }
 
         let body: any;
         try {
