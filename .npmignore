@@ -1,0 +1,6 @@
+src/
+test-*.js
+tsconfig.json
+.agent/
+.git/
+node_modules/
