@@ -54,34 +54,40 @@ export async function OPTIONS(req: Request) {
 
 ## Usage: Blog Client (Data Fetching)
 
-The `BlogTrafficClient` allows you to fetch your published content directly from the BlogTraffic CDN.
+The `BlogTrafficClient` allows you to fetch your published content directly from the BlogTraffic API.
+
+**Authentication:** Requires both API token and secret key for secure access.
 
 ```typescript
 import { BlogTrafficClient } from 'blogtraffic';
 
-const client = new BlogTrafficClient('your-node-id-here');
+// Initialize with both API token and secret key
+const client = new BlogTrafficClient(
+  'your-api-token-here',
+  'your-secret-key-here'
+);
 
-// Fetch all articles with pagination
-const { articles, total } = await client.getArticles(1, 10);
+// Fetch all blogs with pagination
+const { data, pagination } = await client.getAllBlogs(1, 10);
 
-// Get a single article with full content
-const article = await client.getArticle('hello-world-slug');
+// Get a single blog by ID
+const blog = await client.getBlogById('blog-id-here');
 
-// Filter by category
-const techArticles = await client.getCategoryArticles('technology');
+// Get a blog by slug
+const blog = await client.getBlogBySlug('hello-world');
 
-// Filter by tag
-const aiArticles = await client.getTagArticles('artificial-intelligence');
+// Get blogs by keyword
+const { data } = await client.getBlogsByKeyword('javascript', 1, 10);
 ```
 
 ### Methods
 
 | Method | Description |
 | --- | --- |
-| `getArticles(page, limit)` | Returns a paginated list of article summaries. |
-| `getArticle(slug)` | Returns full article content including SEO fields. |
-| `getCategoryArticles(slug, page, limit)` | Returns articles belonging to a specific category. |
-| `getTagArticles(slug, page, limit)` | Returns articles with a specific tag. |
+| `getAllBlogs(page, limit)` | Returns a paginated list of all blogs. |
+| `getBlogById(blogId)` | Returns a single blog by its ID. |
+| `getBlogBySlug(slug)` | Returns a single blog by its slug. |
+| `getBlogsByKeyword(keyword, page, limit)` | Returns blogs filtered by keyword. |
 
 ### Express.js
 
